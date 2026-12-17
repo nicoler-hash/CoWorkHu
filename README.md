@@ -80,18 +80,24 @@ Espera a que `docker logs coworkhub-mysql` muestre `ready for connections`. Si e
 
 ## Configuración mediante variables de entorno
 
-Todas son opcionales; los valores por defecto sirven para desarrollo.
+Las credenciales **no** están en el código. Se leen de variables de entorno o de un archivo `.env` en la raíz del
+proyecto (ignorado por Git). Copia `.env.example` a `.env` y completa los valores:
+
+```
+DB_USERNAME=tu_usuario_mysql
+DB_PASSWORD=tu_contraseña_mysql
+JWT_SECRET=una_clave_aleatoria_de_al_menos_32_caracteres
+```
+
+Guarda el `.env` en UTF-8. Opcionales:
 
 | Variable | Por defecto | Uso |
 |---|---|---|
-| `DB_URL` | `jdbc:mysql://localhost:3306/coworkhub` | URL de MySQL |
-| `DB_USERNAME` | `coworkhub` | Usuario de MySQL |
-| `DB_PASSWORD` | `coworkhub` | Contraseña de MySQL |
-| `JWT_SECRET` | clave de desarrollo | Clave HS256 (mínimo 32 caracteres) |
+| `DB_URL` | `jdbc:mysql://localhost:3306/coworkhub?...` | URL de MySQL |
 | `APP_TIMEZONE` | `America/Bogota` | Zona horaria del negocio |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5500,http://127.0.0.1:5500` | Orígenes permitidos para el frontend |
 
-Con `ddl-auto=create`, cada arranque borra y recrea las tablas y ejecuta `src/main/resources/import.sql`.
+`DB_USERNAME`, `DB_PASSWORD` y `JWT_SECRET` son obligatorias: si faltan, la aplicación no arranca.
 
 ## Ejecutar el backend
 
